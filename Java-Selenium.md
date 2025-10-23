@@ -138,6 +138,24 @@ AssertEquals(expected, actual) kasutatakse siis, kui soovid testida kahe väärt
 
 ### 13. WebDriverWait: visibilityOfElementLocated vs presenceOfElementLocated. Vahe.
 
+presenceOfElementLocated kontrollib, et element eksisteeriks DOM-is, aga ei pruugi olla nähtav kasutajale.
+visibilityOfElementLocated kontrollib, et element oleks DOM-is olemas ja nähtav (st kõrgus ja laius > 0 ning nähtav ekraanil).
+
+Seega kautame presence siis, kui piisab ainult elemendi olemasolust, ja visibility siis, kui pead sellega ka suhtlema (nt klikkima või teksti lugema).
+
 ### 14. Maven Surefire: kuidas käivitada üks testiklass või -meetod CLI-st?
 
+Käivita üks testiklass CLI-st: mvn -Dtest=TestKlass nimi test
+Käivita üks testimeetod: mvn -Dtest=TestKlass#meetodiNimi test
+
 ### 15. Lokaatoreid püsivamaks: millal kasutada data-* atribuute ja miks?
+
+data-* atribuute kasutatakse, kui tahme HTML-is lisada elementidele lisainfot, mis ei mõjuta otse stiili ega käitumist, aga mida saab JavaScripti või CSS-iga lugeda. Need teevad lokaatoreid püsivamaks, sest:
+
+* Võid kasutada identifikaatorina või filtrina ilma klassi või ID-dega konflikte tekitamata.
+
+* Elemendi loogikat või testiandmeid saab hoida eraldi, mis ei sõltu visuaalsest struktuurist.
+
+* Testides või skriptides saad neid kasutada stabiilse ja muutumatu viitena (document.querySelector('[data-test="submit"]')), isegi kui klassid/ID-d muutuvad.
+
+Seega püsivuse tagamiseks testides ja JS-i skriptides on data-* sageli parem kui klassid või ID-d.
