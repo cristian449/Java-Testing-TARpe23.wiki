@@ -150,7 +150,7 @@ Käivita üks testimeetod: mvn -Dtest=TestKlass#meetodiNimi test
 
 ### 15. Lokaatoreid püsivamaks: millal kasutada data-* atribuute ja miks?
 
-data-* atribuute kasutatakse, kui tahme HTML-is lisada elementidele lisainfot, mis ei mõjuta otse stiili ega käitumist, aga mida saab JavaScripti või CSS-iga lugeda. Need teevad lokaatoreid püsivamaks, sest:
+Data- atribuute kasutatakse, kui tahme HTML-is lisada elementidele lisainfot, mis ei mõjuta otse stiili ega käitumist, aga mida saab JavaScripti või CSS-iga lugeda. Need teevad lokaatoreid püsivamaks, sest:
 
 * Võid kasutada identifikaatorina või filtrina ilma klassi või ID-dega konflikte tekitamata.
 
@@ -158,4 +158,4 @@ data-* atribuute kasutatakse, kui tahme HTML-is lisada elementidele lisainfot, m
 
 * Testides või skriptides saad neid kasutada stabiilse ja muutumatu viitena (document.querySelector('[data-test="submit"]')), isegi kui klassid/ID-d muutuvad.
 
-Seega püsivuse tagamiseks testides ja JS-i skriptides on data-* sageli parem kui klassid või ID-d.
+Seega püsivuse tagamiseks testides ja JS-i skriptides on data- sageli parem kui klassid või ID-d.
