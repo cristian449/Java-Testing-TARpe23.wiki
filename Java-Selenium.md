@@ -43,6 +43,7 @@ TimeoutException → element on olemas, aga ei täitnud ootustingimust aja jooks
 
 
 ### 4. StaleElementReferenceException. Põhjused ja tüüplahendused.
+
 StaleElementReferenceException tekib siis, kui varem leitud element pole enam DOM-iga seotud — näiteks pärast lehe uuendamist, AJAX/JavaScripti muudatust või elemendi uuesti renderdamist.
 
 **Põhjused:**
@@ -83,9 +84,41 @@ CSS on eelistatud umbes 80% juhtudest, sest see on kiirem, lihtsam ja stabiilsem
 
 ### 6. Page Object Model. Põhiprintsiibid.
 
+Page Object Model (POM) põhiprintsiibid:
+
+* Eesmärk: eraldada lehe elemendid ja nende toimingud testikoodist, et testid oleksid loetavamad ja hooldatavamad.
+
+* Kapseldus: test ei tohi teada, kuidas tegevus toimub — ainult mida tehakse (nt loginPage.enterUsername() mitte driver.findElement(...).sendKeys()).
+
+* Üksikvastutuse printsiip: iga leheklass vastutab vaid ühe konkreetse lehe või komponendi eest.
+
+* Korduvkasutatavus: elemendid ja meetodid asuvad ühes kohas, nii et kui leht muutub, uuendatakse ainult seda klassi, mitte teste.
+
+* Loetavus: testkood jääb inimkeelselt arusaadavaks (nt loginPage.loginAs("user", "pass")).
+
+Suurtel vormilehtedel jaotatakse väljad loogilisteks alamosadeks või objektideks (nt UserInfo, AddressInfo) ja edastatakse need meetodile (fillForm(UserInfo user)), mitte ei looda kümneid eraldi sisestusmeetodeid.
+
 ### 7. Headless Chrome. Levinud piirangud ja vead.
 
+**Headless Chrome – levinud piirangud ja vead koos:**
+
+* Visuaalsed elemendid ei renderdu – ekraanitõmmised ja visuaalsed kontrollid võivad erineda tavalisest Chrome’ist.
+
+* JavaScripti ja animatsioonide käitumine võib mõnikord erineda (nt hover, drag-and-drop või canvas-elemendid ei tööta ootuspäraselt).
+
+* Failide allalaadimine ja OS-i dialoogiaknad ei toimi vaikimisi ilma lisaseadeteta.
+
+* Mõned veebilehed tuvastavad headless-režiimi (navigator.webdriver = true) ja blokeerivad juurdepääsu.
+
+* GPU-renderdus ja video/helitöötlus on keelatud või piiratud.
+
+* Veateated ja logid võivad erineda — näiteks ei kuvata mõningaid JavaScript-vigade teateid.
+
+* Testide silumine on raskem, sest brauseriakent ei näe.
+
 ### 8. Miks implicit + explicit koos teevad üleliigseid viivitusi?
+
+Implicit ja explicit waitide kooskasutamine tekitab üleliigseid viivitusi, sest need summeeruvad iga otsingu korral.
 
 ### 9. Kuidas jätta Chrome avatuks pärast testi (detach)?
 
