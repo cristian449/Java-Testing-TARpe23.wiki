@@ -122,11 +122,19 @@ Implicit ja explicit waitide kooskasutamine tekitab üleliigseid viivitusi, sest
 
 ### 9. Kuidas jätta Chrome avatuks pärast testi (detach)?
 
+Chrome’i saab pärast Seleniumi testi avatuks jätta, lisades detach=True valiku Chrome’i seadistustesse (add_experimental_option("detach", True)) ja mitte kutsudes välja driver.quit(). Kui siiski sulgub, võib probleem olla kasutatav IDE (nt PyCharm), mis lõpetab protsessi koos skriptiga — sel juhul tasub skript käivitada käsurealt või kasutada Chrome’i remote debugging režiimi.
+
 ### 10. Java: == vs .equals() Stringide võrdlemisel. Millal true?
+
+== tagastab true ainult siis, kui mõlemad Stringid viitavad täpselt samale objektile (sama reference), näiteks stringi literalite puhul, mis on interned. .equals() tagastab true siis, kui Stringide sisu (märgisjärk) on sama, sõltumata sellest, kas objektid on erinevad.
 
 ### 11. Java: List vs ArrayList. Miks väljad/argumendid tüübiga List?
 
+Java’s List on liides (interface), ArrayList on selle konkreetne teostus. Parim tava on kasutada väljade ja argumentide tüübina List, sest see võimaldab hiljem vajadusel muuta teostust (nt LinkedList) ilma, et kogu kood tuleks muuta. ArrayList kasutatakse ainult siis, kui on vaja selle spetsiifilisi meetodeid nagu ensureCapacity või trimToSize.
+
 ### 12. JUnit: millal assertEquals vs assertTrue(condition)?
+
+AssertEquals(expected, actual) kasutatakse siis, kui soovid testida kahe väärtuse täpset võrdsust. assertTrue(condition) aga kontrollib lihtsalt, et antud tingimus oleks tõene.
 
 ### 13. WebDriverWait: visibilityOfElementLocated vs presenceOfElementLocated. Vahe.
 
